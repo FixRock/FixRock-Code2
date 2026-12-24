@@ -1,0 +1,23 @@
+@echo off
+title FixRock-Code2 - Rockstar Error Code 2 Fix
+
+echo FixRock-Code2 - Rockstar Launcher Error Code 2 Fix
+echo ---------------------------------------------------
+echo.
+echo [1/3] Closing Rockstar Games Launcher processes...
+taskkill /f /im "Launcher.exe" >nul 2>&1
+taskkill /f /im "SocialClubHelper.exe" >nul 2>&1
+
+echo [2/3] Clearing corrupted Launcher and Social Club token folders...
+rmdir /s /q "%USERPROFILE%\Documents\Rockstar Games\Launcher" >nul 2>&1
+rmdir /s /q "%USERPROFILE%\Documents\Rockstar Games\Social Club" >nul 2>&1
+rmdir /s /q "%USERPROFILE%\OneDrive\Documents\Rockstar Games\Launcher" >nul 2>&1
+rmdir /s /q "%USERPROFILE%\OneDrive\Documents\Rockstar Games\Social Club" >nul 2>&1
+
+echo [3/3] Done!
+echo.
+echo Corrupted Rockstar token folders cleared.
+echo Your GTA V / GTA IV / RDR2 saves and game files were not touched.
+echo You can now launch your game through Steam or Epic Games.
+echo.
+pause
